@@ -6,13 +6,15 @@ puzzle = WordSearch("dog pig cat")
 ```
 
 **Arguments:**
-* **words** - A string of words separated by spaces, commas, or new lines. Will be trimmed if more.
-* **level** - Difficulty level or potential word directions.
-* **size** - Puzzle size.
-* **secret_words** - A string of words separated by spaces, commas, or new lines. Words will not be included in the word list.
+* **words** - Word to be included in the puzzle.
+* **level** - Difficulty level or potential directions for the puzzle words.
+* **size** - Size of the puzzle in characters.
+* **secret_words** - Secret words that will be in the puzzle but not included in the word list.
 * **secret_level** - Difficulty level or potential word directions for 'secret' words.
 
 ### Words
+
+All WordSearch puzzles are built from a list of words. Each word is an object based on the [`Word`](Word-Object) class.
 
 Puzzle words can be defined during initialization or afterward using the `.add_words()` method. You can supply a string of words separated by spaces, commas, or new lines.
 
