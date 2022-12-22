@@ -184,7 +184,7 @@ Masks can be applied individually to a `WordSearch` puzzle object using `apply_m
 >>> p.show_mask()
 ```
 
-## Bitmap Mask
+## Bitmap
 
 Bitmap masks act just like their name implies. Each puzzle square can be masked by supplying a list of (x, y) coordinate points.
 
