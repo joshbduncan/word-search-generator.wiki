@@ -1,6 +1,4 @@
-# Puzzle Masking
-
-Masks allow you to "mask" areas of a WordSearch puzzle, making those areas inactive for placing characters. There are many mask types but they all inherit from the base `Mask` object [(full API)](WordSearch-Object).
+Puzzle masks allow you to "mask" areas of a WordSearch puzzle, making those areas inactive for placing characters. There are many mask types but they all inherit from the base `Mask` object [(full API)](WordSearch-Object).
 
 * [Bitmap](#bitmap)
 * [Compound](#compound)
