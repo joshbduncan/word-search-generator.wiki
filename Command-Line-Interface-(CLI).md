@@ -1,5 +1,3 @@
-# Command Line Interface (CLI)
-
 Word-Search-Generator works in your terminal too! 🙌
 
 ```bash
