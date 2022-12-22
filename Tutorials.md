@@ -42,7 +42,7 @@ Puzzle saved: ~/.../words-5.txt.pdf
 Puzzle saved: ~/.../words-50.txt.pdf
 ```
 
-## CLI Expert Mode
+### CLI Expert Mode
 
 Really want to challenge yourself? Try this in the CLI. All words will be secret, just don't peek 🫣 at the key! Good luck!
 
