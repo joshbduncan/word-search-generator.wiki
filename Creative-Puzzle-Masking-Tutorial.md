@@ -3,6 +3,8 @@ The built-in masking tools allow you to create some pretty fun WordSearch puzzle
 ## Smiley Face
 
 ```pycon
+>>> from word_search_generator import WordSearch
+>>> from word_search_generator.mask import CompoundMask, Ellipse, Rectangle
 >>> puzzle_size = 21
 >>> p = WordSearch(size=puzzle_size)
 >>> p.random_words(25)
