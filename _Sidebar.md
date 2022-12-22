@@ -1,4 +1,4 @@
 ## Tutorials
 
-- [Creative Puzzle Masking](#)
-- [CLI Integration](#)
+[Creative Puzzle Masking](#)  
+[CLI Integration](#)
