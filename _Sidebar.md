@@ -1,7 +1,3 @@
-## Welcome
-
-[Introduction](home)  
-
 ## Reference
 
 [WordSearch Object](https://github.com/joshbduncan/word-search-generator/wiki/Puzzle-Object)  
