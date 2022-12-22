@@ -210,11 +210,8 @@ puzzle.save(path="puzzle.csv")
 "./puzzle.csv"
 ```
 
-ℹ️ Using the Word-Search-Generator [CLI Integration](#cli-integration) and [redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html) in your terminal you can also save the puzzle to a text file.
+ℹ️ Using the Word-Search-Generator CLI Integration and [redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html) in your terminal you can also save the puzzle to a text file.
 
 ```bash
 $ word-search dog, cat, pig, horse -k > puzzle.txt
 ```
-
-📁 **View Sample Files:**
-[Word-Search PDF](/files/puzzle.pdf), [Word-Search CSV](/files/puzzle.csv), [Word-Search TXT](/files/puzzle.txt)
