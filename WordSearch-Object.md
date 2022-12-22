@@ -14,31 +14,33 @@ puzzle = WordSearch("dog pig cat")
 
 ### Words
 
-All WordSearch puzzles are built from a list of words. Each word is an object based on the [`Word`](Word-Object) class.
+A word search puzzle wouldn't be much without words... Puzzle words can be provided at time of creation or added after the fact. Words can be separated by spaces, commas, or new lines and Word-Search-Generator will sort them out for you.
 
-Puzzle words can be defined during initialization or afterward using the `.add_words()` method. You can supply a string of words separated by spaces, commas, or new lines.
-
-```pycon
->>> p = WordSearch()
->>> p.add_words("cat, bird, phish")
+```python
+puzzle = WordSearch("some random words to hide")  # separated by a space
 ```
 
-Have a typo, or just want to get rid of a particular word?
+#### Editing Current Puzzle Words
 
-```pycon
->>> p.remove_words("phish")
->>> p.words()
-{Word('BIRD', False), Word('CAT', False)}
+🤦‍♂️ Leave out a word?
+
+```python
+puzzle.add_words("new, words, to, add")
 ```
 
-Want to replace all of the words but keep the rest of your puzzle settings?
+❌ Need to remove a word?
 
-```pycon
->>> p.replace_words("plane, train, bus")
->>> p.words
-{Word('BUS', False), Word('PLANE', False), Word('TRAIN', False)}
+```python
+puzzle.remove_words("words, to, delete")
 ```
 
+♻️ Replace all of the words?
+
+```python
+puzzle.replace_words("replace, current, words, with, new, words")
+```
+
+⚠️ When words are added, removed, or replaced, an entirely new puzzle will be generated!
 
 ### Level
 
@@ -71,7 +73,7 @@ Find these words: CAT, DOG, DONKEY, GOAT, HORSE, PIG, SHEEP, TURTLE
 Answer Key: CAT W @ (10, 6), DOG E @ (2, 11), DONKEY W @ (9, 5), GOAT SE @ (3, 7), HORSE E @ (5, 8), PIG SE @ (4, 2), SHEEP W @ (11, 7), TURTLE W @ (11, 12)
 ```
 
-ℹ️ You'll find preset numeric levels listed in [config.py](/src/word_search_generator/config.py), each with specific cardinal directions that words can travel.
+ℹ️ You'll find preset numeric levels listed in `config.py`, each with specific cardinal directions that words can travel.
 
 You can also specify custom cardinal directions for your puzzle (e.g. N, NE, E, SE, S, SW, W, NW).
 
@@ -99,7 +101,7 @@ Find these words: CAT, DOG, DONKEY, GOAT, HORSE, PIG, SHEEP, TURTLE
 
 Answer Key: CAT NW @ (9, 10), DOG SW @ (11, 3), DONKEY SW @ (12, 4), GOAT NW @ (7, 11), HORSE NW @ (11, 6), PIG SW @ (12, 6), SHEEP SW @ (7, 6), TURTLE SW @ (7, 4)
 ```
-😱 Still too easy? Go expert mode. [Works in the CLI too](#expert-mode-cli)!
+😱 Still too easy? Go expert mode.
 
 ```pycon
 > from word_search_generator import WordSearch
@@ -107,4 +109,112 @@ Answer Key: CAT NW @ (9, 10), DOG SW @ (11, 3), DONKEY SW @ (12, 4), GOAT NW @ (
 > puzzle = WordSearch(secret_words=get_random_words(10), level=3,)
 ```
 
+### Level
+
+Word-Search-Generator offers preset difficulty levels. Some levels only allow for words to be placed left-to-right and others allow for right-to-left. You can find all of the preset numeric levels listed in [config.py](/src/word_search_generator/config.py).
+
+```python
+puzzle.level = 2
+```
+
+⚠️ Preset levels were introduced in the first implementation of Word-Search-Generator but have since been quasi-rolled into the directions property. They will continue to be supported for backward compatibility.
+
 ### Size
+
+By default, the puzzle size (in characters) is determined by the number of words provided and the difficulty level. Need a puzzle an exact size, override the default by setting `puzzle.size`. All puzzles are square so size will be the width and height.
+
+```pycon
+>>> puzzle.size = 55
+ValueError: Puzzle size must be >= 5 and <= 50
+>>> puzzle.size = 20
+```
+
+ℹ️ Puzzles are limited to 50 characters wide so that everything fits nicely on a US Letter or A4 sized sheet of paper.
+
+⚠️ All provided words may not fit a specified puzzle size!
+
+### Secret Words
+
+Word-Search-Generator accepts "secret" bonus that can up the difficulty of your puzzle. Secret words are not included in the word list and can have their own level or directions.
+
+```pycon
+>>> puzzle = WordSearch("dog, cat, pig", level=1, secret_words="secret, boo")
+puzzle.show()
+-----------------------
+      WORD SEARCH
+-----------------------
+A U C Q X L H G C L K P
+V K J A M D Y I N V S A
+U M U Y J B O O M J N X
+H D O Z F H Y Z B G S G
+R U M A P D O G N U E P
+B O P H B I C F J T C I
+T J G K R V Y N X Q R G
+S F U J P U K L I B E B
+P H S K B F Y J Q C T X
+G T L E P C N G U A K F
+S H K H L D J I S T E O
+P F P N Q C T D Q A K R
+
+Find these words: CAT, DOG, PIG
+* Words can go E, and S.
+
+Answer Key: *BOO E @ (6, 3), CAT S @ (10, 9), DOG E @ (6, 5), PIG S @ (12, 5), *SECRET S @ (11, 4)
+```
+
+ℹ️ Secret words **ARE** included in the puzzle key (denoted by a '\*').
+
+Secret words can also have their own level or set of directions.
+
+```pycon
+>>> puzzle.secret_directions="N,W"
+-----------------------
+      WORD SEARCH
+-----------------------
+X J G P N C R Q O J C O
+G S F M G A N P M V Z Y
+N H P D F T E T B N C Q
+O C G T K Y D F U Y P Y
+O K U E B T L C R S M T
+B J X R D A R D O G Q J
+Y N T C T K Z S R W Z E
+B C D E P I P I G M U C
+M W F S H C Z J D W N G
+J Q X Y U N F V I V H V
+S T N P Z C A O N B I Y
+W A D H E W S B K A R K
+
+Find these words: CAT, DOG, PIG
+* Words can go E, and S.
+
+Answer Key: *BOO N @ (1, 6), CAT S @ (6, 1), DOG E @ (8, 6), PIG E @ (7, 8), *SECRET N @ (4, 9)
+```
+
+⚠️ You may have noticed above that the secret directions are not included in the puzzle directions unless they overlap with the valid directions for the regular puzzle words. I told you it ups the difficulty level 📈.
+
+## Saving Puzzles
+
+Word-Search-Generator can save puzzles as PDF and CSV files. The file format for which each puzzle is saved is derived from the file extension in the provided path name. Defaults to PDF is no file extension if provided.
+
+💾 Save as a PDF.
+
+```python
+puzzle.save(path="~/Desktop/puzzle.pdf")
+"~/Desktop/puzzle.pdf"
+```
+
+💾 Save as a CSV.
+
+```python
+puzzle.save(path="puzzle.csv")
+"./puzzle.csv"
+```
+
+ℹ️ Using the Word-Search-Generator [CLI Integration](#cli-integration) and [redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html) in your terminal you can also save the puzzle to a text file.
+
+```bash
+$ word-search dog, cat, pig, horse -k > puzzle.txt
+```
+
+📁 **View Sample Files:**
+[Word-Search PDF](/files/puzzle.pdf), [Word-Search CSV](/files/puzzle.csv), [Word-Search TXT](/files/puzzle.txt)
