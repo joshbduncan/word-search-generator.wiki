@@ -61,8 +61,3 @@ Answer Key: CAT E @ (6, 8), DOG E @ (1, 12), DONKEY S @ (7, 1), GOAT S @ (3, 8),
 If you dig deep enough, you'll notice this package is completely overkill... There are numerous options and lots of possibilities for its use. You can learn more by viewing the source code or checking out the project [Wiki](https://github.com/joshbduncan/word-search-generator/wiki).
 
 Happy WordSearching ✌️
-
-# Contributors
-
-- Josh Duncan [@joshbduncan](https://github.com/joshbduncan)
-- Chris J.M. [@duck57](https://github.com/duck57)
