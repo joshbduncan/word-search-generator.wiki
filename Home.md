@@ -1,4 +1,4 @@
-# Quick Start
+## Quick Start
 
 Just import the `WordSearch` class, supply it with a list of words, and you're set. 🧩
 
