@@ -10,7 +10,7 @@ Puzzle masks allow you to "mask" areas of a WordSearch puzzle, making those area
 
 The base mask class only has a few key properties, `Mask.method` and `Mask.static`.
 
-### Mask().method
+## Mask().method
 
 `Mask.method` determines how the mask is applied to the puzzle.
 
@@ -36,7 +36,7 @@ To best understand `Mask.method`, let me show what a sample mask looks like.
 
 As you can see in the output above, a mask (no matter the type) is made up of `ACTIVE` (\*) and `INACTIVE` (#) spaces. `ACTIVE` (\*) spaces will "act" on a puzzle depending on the `Mask.method`. If it helps, in the physical world, the above mask would be a square with an oval shape cut out of the middle, masking all of the areas marked `INACTIVE` (#), and revealing all of the areas marked `ACTIVE` (\*).
 
-#### Method Types
+### Method Types
 
 **(1) Standard:** All `INACTIVE` (#) spaces from the mask will deactivate corresponding spaces on the current puzzle, intersecting with any previously applied masks.
 
@@ -164,7 +164,7 @@ Using the additive method (`method=2`) on the second vertical oval mask, you can
 
 By using the subtractive method (`method=3`) on the second vertical oval mask, you can see that it doesn't interact with the previous mask at all, it simply deactivates all of its `ACTIVE` areas on the current puzzle.
 
-### Mask().static
+## Mask().static
 
 A `Puzzle` object retains all applied masks so that they can be reapplied if the puzzle size changes. Only masks marked as non static `Mask.static = False` will be reapplied. All masks are marked as `static=True` by default so users don't experience unexpected results when using many of the methods available on the `WordSearch` object.
 
@@ -172,7 +172,7 @@ This property exists because there are many masks types that are calculated for 
 
 If you would like to remove all static masks from a puzzle, you can use the `remove_static_masks()` method. If you want to remove all masks from a puzzle (static or not), use the `remove_masks()` method.
 
-### Applying Masks To A Puzzle
+## Applying Masks To A Puzzle
 
 Masks can be applied individually to a `WordSearch` puzzle object using `apply_mask()` like above, or you can apply multiple masks all at once use the `apply_masks()` method.
 
