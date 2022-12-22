@@ -1,3 +1,37 @@
+## Puzzle Masking
+
+### Pre-Built Shapes
+
+```pycon
+>>> from word_search_generator import WordSearch
+>>> from word_search_generator.mask import Star
+>>> puzzle = WordSearch("dog, cat, pig", size=15)
+>>> puzzle.apply_mask(Star())
+>>> puzzle.show()
+-----------------------------
+         WORD SEARCH
+-----------------------------
+              K
+              Y
+            N C Z
+            M I V
+          C H X K I
+D I H P X Y S J H V U C Y Q G
+  V Q M V B O P F M G X F L
+      H I A T I A I Y Q
+        E C V G N L U
+        D S A O P I J
+        O R G T E Z Q
+      Q G T E   A F R Z
+      A C H       I Y Q
+      V               W
+
+Find these words: CAT, DOG, PIG
+* Words can go S, E, SE, and, NE.
+
+Answer Key: CAT SE @ (6, 9), DOG S @ (5, 10), PIG S @ (8, 7)
+```
+
 ## CLI Integration
 
 You can play or quick game or do some pretty impressive things with the Word-Search-Generator [CLI Integration](Command-Line-Interface-(CLI)).
