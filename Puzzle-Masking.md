@@ -1,12 +1,12 @@
 Puzzle masks allow you to "mask" areas of a WordSearch puzzle, making those areas inactive for placing characters. There are many mask types but they all inherit from the base `Mask` object [(full API)](WordSearch-Object).
 
 * [Bitmap](#bitmap)
-* [Compound](#compound)
-* [Ellipse](#ellipse)
-* [Image](#image)
-* [Polygon](#polygon)
-* [Rectangle](#rectangle)
-* [Regular Polygon](#regular-polygon)
+* Compound
+* Ellipse
+* Image
+* Polygon
+* Rectangle
+* Regular Polygon
 
 The base mask class only has a few key properties, `Mask.method` and `Mask.static`.
 
