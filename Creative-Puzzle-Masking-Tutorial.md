@@ -1,3 +1,5 @@
+The built-in masking tools allow you to create some pretty fun WordSearch puzzles. Here are a few examples to give you an idea of what's possible.
+
 ## Checkerboard Puzzle Mask
 
 ```pycon
@@ -100,4 +102,50 @@ Find these words: AGREE, BALL, CERTAINLY, CLAIM, ENTER, FAR, FATHER, FEELING, FI
 * Words can go S, E, SE, SW, N, NE, W, and, NW.
 
 Answer Key: AGREE E @ (9, 10), BALL N @ (16, 25), CERTAINLY E @ (15, 9), CLAIM S @ (7, 9), ENTER S @ (8, 2), FAR SE @ (16, 15), FATHER S @ (7, 1), FEELING S @ (10, 1), FINALLY SE @ (17, 2), FOCUS W @ (18, 10), FOR NW @ (23, 19), GENERAL N @ (20, 25), INCLUDING N @ (8, 17), INDEED E @ (3, 7), OFFER NW @ (13, 20), OLD S @ (1, 16), POOR W @ (9, 18), PROBABLY W @ (20, 7), PROBLEM W @ (12, 8), SECURITY N @ (17, 25), SUGGEST S @ (19, 18), TODAY S @ (20, 10), TRAVEL NW @ (22, 19), TRUTH SE @ (12, 17), VALUE N @ (19, 14)
+```
+
+## Smiley Face
+
+```pycon
+>>> puzzle_size = 21
+>>> p = WordSearch(size=puzzle_size)
+>>> p.random_words(25)
+>>> m = CompoundMask()
+>>> m.add_mask(Ellipse())
+>>> m.add_mask(Rectangle(2, 6, origin=(6, 4), method=3))
+>>> m.add_mask(Rectangle(2, 6, origin=(13, 4), method=3))
+>>> m.add_mask(Rectangle(9, 2, origin=(6, 14), method=3))
+>>> m.add_mask(Rectangle(2, 2, origin=(5, 13), method=3))
+>>> m.add_mask(Rectangle(2, 2, origin=(14, 13), method=3))
+>>> p.apply_mask(m)
+>>> p.show()
+-----------------------------------------
+               WORD SEARCH
+-----------------------------------------
+              I U D A J L W
+          H E A R C W V N J V E
+        N M D I O M R U X W I L L
+      E A O A N J E O C I U K V P G
+    S F M F     L T P A Z     U J T M
+  B L U Y F     S H G M S     Y H G O F
+  W S G T I     O O T E I     U F X C E
+U X L A D C     C D H R N     J N K L V P
+J N F T E I     I L E A C     K E B M L R
+K W S C D A     A T S K E     D I U A Z O
+X Q A J O L G U L B E O C R I S A E C E V
+V E U C Z N N O T H I N G S S E D I G X E
+P X Q K O W U E M E F O N O R Q L A P Y H
+T J W S P     V Z C L I P A     H E R D W
+  R P R Y                       T O R F
+  G X F U W                   I T A Q A
+    A V A I L A B L E A W M P S E W G
+      B R U X Q F X E R K S I F H I
+        K I Z E M D A B E H T J D
+          F J N I C E D U Y Z I
+              B J P Y B N H
+
+Find these words: AGE, AREA, AVAILABLE, CAMERA, DEAL, DESPITE, FEAR, HEAR, HISTORY, IDEA, INSIDE, METHOD, NOTHING, OFFICIAL, PEACE, POSSIBLE, PROVE, SINCE, SOCIAL, SONG, THESE, WILL
+* Words can go S, E, SE, and, NE.
+
+Answer Key: AGE NE @ (18, 13), AREA NE @ (14, 14), AVAILABLE E @ (3, 17), CAMERA S @ (12, 4), DEAL NE @ (17, 12), DESPITE NE @ (12, 20), FEAR NE @ (16, 18), HEAR E @ (6, 2), HISTORY NE @ (14, 19), IDEA NE @ (9, 20), INSIDE NE @ (12, 14), METHOD S @ (10, 3), NOTHING E @ (7, 12), OFFICIAL S @ (6, 4), PEACE NE @ (1, 13), POSSIBLE NE @ (13, 14), PROVE S @ (21, 8), SINCE S @ (13, 6), SOCIAL S @ (9, 6), SONG NE @ (4, 14), THESE S @ (11, 7), WILL E @ (14, 3)
 ```
