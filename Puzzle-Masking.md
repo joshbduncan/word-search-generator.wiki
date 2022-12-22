@@ -1,4 +1,4 @@
-[Puzzle masks](src/word_search_generator/mask/__init__.py) allow you to "mask" areas of a WordSearch puzzle, making those areas inactive for placing characters. There are many mask types but they all inherit from the base `Mask` object [(full API)](WordSearch-Object).
+Puzzle masks allow you to "mask" areas of a WordSearch puzzle, making those areas inactive for placing characters. There are many mask types but they all inherit from the base `Mask` object [(full API)](WordSearch-Object).
 
 * [Bitmap](#bitmap)
 * [Compound](#compound)
@@ -182,6 +182,31 @@ Masks can be applied individually to a `WordSearch` puzzle object using `apply_m
 >>> mask2 = (Ellipse(7, 15, method=2))
 >>> p.apply_masks([mask1, mask2])
 >>> p.show_mask()
+```
+
+## Bitmap Mask
+
+Bitmap masks act just like their name implies. Each puzzle square can be masked by supplying a list of (x, y) coordinate points.
+
+```pycon
+>>> from word_search_generator import WordSearch
+>>> from word_search_generator.mask import Bitmap
+>>> p = WordSearch("dog cat pig", size=5)
+>>> p.apply_mask(Bitmap(points=[(0, 0), (0, 4), (4, 0), (4, 4)], method=3))
+>>> p.show()
+-----------
+WORD SEARCH
+-----------
+  X D S
+P T O J K
+I E G T P
+G R A M C
+  C W G
+
+Find these words: CAT, DOG, PIG
+* Words can go E, NE, S, and, SE.
+
+Answer Key: CAT NE @ (2, 5), DOG S @ (3, 1), PIG S @ (1, 2)
 ```
 
 ## Pre-Built Mask Shapes
