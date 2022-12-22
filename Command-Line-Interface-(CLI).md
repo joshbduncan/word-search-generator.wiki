@@ -32,12 +32,13 @@ Answer Key: CAT SE @ (9, 9), DOG S @ (1, 8), PIG E @ (8, 11)
 
 ```bash
 $ word-search -h
-usage: word-search [-h] [-c] [-d DIFFICULTY] [-im IMAGE_MASK | -m MASK_SHAPE]
-                   [-o OUTPUT] [-r RANDOM] [-rx RANDOM_SECRET_WORDS] [-s SIZE]
-                   [-pm] [-x SECRET_WORDS] [-xd SECRET_DIFFICULTY] [--version]
+usage: word-search [-h] [-c] [-d DIFFICULTY] [-f EXPORT_FORMAT]
+                   [-im IMAGE_MASK | -m MASK_SHAPE] [-o OUTPUT] [-pm]
+                   [-r RANDOM] [-rx RANDOM_SECRET_WORDS] [-s SIZE]
+                   [-x SECRET_WORDS] [-xd SECRET_DIFFICULTY] [--version]
                    [words ...]
 
-Generate Word Search Puzzles!
+Generate Word Search Puzzles! 
 
 Valid Levels: 1, 2, 3, 4, 8, 7
 Valid Directions: N, NE, E, SE, S, SW, W, NW
@@ -53,6 +54,8 @@ options:
   -d DIFFICULTY, --difficulty DIFFICULTY, -l DIFFICULTY, --level DIFFICULTY
                         Difficulty level (numeric) or cardinal directions
                         puzzle words can go. See valid arguments above.
+  -f EXPORT_FORMAT, --format EXPORT_FORMAT
+                        Puzzle output format (choices: "CSV", "JSON", "PDF").
   -im IMAGE_MASK, --image-mask IMAGE_MASK
                         Mask the puzzle to a provided image (accepts: BMP,
                         JPEG, PNG).
@@ -61,16 +64,14 @@ options:
                         Donut, Heart, Hexagon, Octagon, Pentagon, Star5,
                         Star6, Star8, Tree, Triangle).
   -o OUTPUT, --output OUTPUT
-                        Output path for saved puzzle. Specify export type by
-                        appending '.pdf' or '.csv' to your path (default:
-                        PDF).
+                        Output path for the saved puzzle.
+  -pm, --preview-masks  Preview all built-in mask shapes.
   -r RANDOM, --random RANDOM
                         Generate {n} random words to include in the puzzle.
   -rx RANDOM_SECRET_WORDS, --random-secret-words RANDOM_SECRET_WORDS
                         Generate {n} random secret words to include in the
                         puzzle.
   -s SIZE, --size SIZE  5 <= puzzle size <= 50
-  -pm, --preview-masks  Preview all built-in mask shapes.
   -x SECRET_WORDS, --secret-words SECRET_WORDS
                         Secret bonus words not included in the word list.
   -xd SECRET_DIFFICULTY, --secret-difficulty SECRET_DIFFICULTY
