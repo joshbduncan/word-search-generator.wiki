@@ -211,41 +211,7 @@ Answer Key: CAT NE @ (2, 5), DOG S @ (3, 1), PIG S @ (1, 2)
 
 ## Pre-Built Mask Shapes
 
-There is also a [library of pre-built mask shapes](shapes.md) for you to use.
-
-```pycon
->>> from word_search_generator import WordSearch
->>> from word_search_generator.mask import Star
->>> puzzle = WordSearch("dog, cat, pig", size=15)
->>> puzzle.apply_mask(Star())
->>> puzzle.show()
------------------------------
-         WORD SEARCH
------------------------------
-              K
-              Y
-            N C Z
-            M I V
-          C H X K I
-D I H P X Y S J H V U C Y Q G
-  V Q M V B O P F M G X F L
-      H I A T I A I Y Q
-        E C V G N L U
-        D S A O P I J
-        O R G T E Z Q
-      Q G T E   A F R Z
-      A C H       I Y Q
-      V               W
-
-Find these words: CAT, DOG, PIG
-* Words can go S, E, SE, and, NE.
-
-Answer Key: CAT SE @ (6, 9), DOG S @ (5, 10), PIG S @ (8, 7)
-```
-
-ℹ️ Please note, anytime a mask shape with a calculated center (Triangle, Diamond, Ellipse, Star, Heart, etc.) is applied to a puzzle with an even `size`, the mask will be offset one grid unit toward the top-left origin point (0, 0) since there is no true center of the puzzle.
-
-# Pre-Built Shapes
+There is also a library of pre-built mask shapes for you to use.
 
 ### Circle
 
