@@ -1,9 +1,9 @@
 Puzzle masks allow you to "mask" areas of a WordSearch puzzle, making those areas inactive for placing characters. There are many mask types but they all inherit from the base `Mask` object [(full API)](WordSearch-Object).
 
 * [Bitmap](#bitmap)
-* Compound
-* Ellipse
-* Image
+* [Compound](#compound)
+* [Ellipse](#ellipse)
+* [Image](#image)
 * Polygon
 * Rectangle
 * Regular Polygon
@@ -207,4 +207,135 @@ Find these words: CAT, DOG, PIG
 * Words can go E, NE, S, and, SE.
 
 Answer Key: CAT NE @ (2, 5), DOG S @ (3, 1), PIG S @ (1, 2)
+```
+
+## Compound
+
+Compound masks are made up of other masks and are used to create complex shapes for your puzzle.
+
+Take for example a simple six-pointed star...
+
+```python
+class Star6(CompoundMask):
+    def __init__(self) -> None:
+        super().__init__()
+        self.masks = [
+            (RegularPolygon()),
+            (RegularPolygon(angle=180, method=2)),
+        ]
+```
+
+As you can see the six-pointed is made from two triangles. The first is upright and the second is rotated 180° and using the additive method (2).
+
+How about a donut 🍩 (torus)...
+
+```python
+class Donut(CompoundMask):
+    def __init__(self) -> None:
+        super().__init__()
+
+    def generate(self, puzzle_size: int) -> None:
+        self.puzzle_size = puzzle_size
+        self._mask = Mask.build_mask(puzzle_size, ACTIVE)
+        donut, hole = Donut.calculate_golden_donut_ratio(self.puzzle_size)
+        self.masks = [
+            Ellipse(donut, donut),
+            Ellipse(hole, hole, method=3),
+        ]
+        for mask in self.masks:
+            mask.generate(self.puzzle_size)
+            self._apply_mask(mask)
+
+    @staticmethod
+    def calculate_golden_donut_ratio(puzzle_size: int) -> Tuple[int, int]:
+        donut = puzzle_size - 1 if puzzle_size % 2 == 0 else puzzle_size
+        hole = int(math.pow(puzzle_size - 2, 2) // (3 * (puzzle_size - 1)))
+        if hole % 2 == 0:
+            hole += 1
+        return donut, hole
+```
+
+The donut is created from two [ellipses](#ellipse), a larger outer and a smaller inner using the subtractive method (3).
+
+ℹ️ You can see even more complex Compound Masks in the source code for the built-in shapes.
+
+## Ellipse
+
+[Ellipse](https://en.wikipedia.org/wiki/Ellipse) masks can be generated at any size by providing `width` and `height`. Ellipse masks are drawn from their center point.
+
+```pycon
+>>> from word_search_generator import WordSearch
+>>> from word_search_generator.mask import Ellipse
+>>> p = WordSearch(size=21)
+>>> p.random_words(25)
+>>> m = Ellipse(height=11)
+>>> p.apply_mask(m)
+>>> p.show()
+-----------------------------------------
+               WORD SEARCH               
+-----------------------------------------
+            G M O M E N T G I            
+      T P N A H H C I T I Z E N X P      
+    F Q I Z G R N E B E A U T I F U L    
+  R J L T I P O T M R K R E S E A R C H  
+L F E D H L I M G I N A T U R E J N V D G
+V E Q W E T H H B M C N D E S P I T E Q F
+F L N H C A C M P U A L W R I T E R K L M
+  V A E E A B T W M H Q E F C E L L F T  
+    S Y E Z O A U Q Z D O C T O R Z S    
+      T X L R H Y P O S I T I V E U      
+            S B T C J B A N K            
+
+Find these words: ARTICLE, BANK, BEAUTIFUL, CELL, CITIZEN, DESPITE, DOCTOR, FEELING, HELP, HER, HIGH, HUMAN, LOT, MOMENT, NATURE, POSITIVE, RESEARCH, SECTION, TEACH, WRITER, YEAH
+* Words can go E, SE, NE, and, S.
+
+Answer Key: ARTICLE SE @ (7, 2), BANK E @ (12, 11), BEAUTIFUL E @ (11, 3), CELL E @ (15, 8), CITIZEN E @ (10, 2), DESPITE E @ (13, 6), DOCTOR E @ (12, 9), FEELING NE @ (1, 7), HELP NE @ (4, 7), HER SE @ (9, 2), HIGH NE @ (5, 5), HUMAN NE @ (8, 10), LOT NE @ (6, 10), MOMENT E @ (8, 1), NATURE E @ (11, 5), POSITIVE E @ (10, 10), RESEARCH E @ (13, 4), SECTION NE @ (3, 9), TEACH NE @ (4, 10), WRITER E @ (13, 7), YEAH NE @ (4, 9)
+```
+
+## Image
+
+An Image Mask is a subclass of a [Bitmap Mask](#bitmap) and is used for generating masks from raster images.
+
+ℹ️ Ideally, the raster image should be a single color (dark) on a solid or transparent background (think black pixels on white background). Multi-color images will work, but know that all colors will be converted to grayscale first.
+
+![201008880-00142ade-6845-4b71-80b2-90db793374a7](https://user-images.githubusercontent.com/44387852/209578082-2cf1c2ea-7fdb-4d64-8d6b-389ecf1db77e.jpg)
+
+```pycon
+>>> from word_search_generator import WordSearch
+>>> from word_search_generator.mask.bitmap import Image
+>>> p = WordSearch(size=30)
+>>> p.random_words(25)
+>>> p.apply_mask(Image("/path/to/image/mask.jpg"))
+>>> p.show()
+-----------------------------------------------------------
+                        WORD SEARCH
+-----------------------------------------------------------
+                            J N U R C D
+                    B O D Y D T V E W B R A T G
+                V W C V R G N X Z L S U O U Q N I F
+              S E T A Y B E Q L P A Y D X P G C Y X
+          Q L D W R P Q V L     Q T N G F L Q A O D T Q
+      N H S F P G E K E         D I R E J A L K R U W B
+    U B I H V     A G           E O D T U N S O V I R V F
+  I S J M O I     T         E D V N       T P I P N M S D
+  T N B S U M               O H E S       E W     J C A E
+  Z F O E L Y             X U P L H V     V         I C W P
+F V L T L D X         B R I T A O I A             C V C H N
+K G O H F R U       F D J N S R P P U           E B I O O O
+O J N X U             S Q T I T O T J         K P T L R L T
+D M G O I             K I E D N A             G S Y U D E H
+I K F Q               S A R E E Z             E B J V I R I
+S A E J       E       C L E W R       Z       Y V L T N D N
+C H C E A H J S N     W R S L A     A R A     S M Z Y G E G
+O W O I P I V W O R R Y G T X B E C O M M E R C I A L W A
+V N A U V T L A U T H O R I C O R S G P H O N E O W D G L
+E S F S R S O U T H E R N N F U I M I N S T E A D X N S J
+R I F Y M G T E Z L J Q K G X T F D S F S U F F E R P X O
+V S E Q Z R M S U                       R E M E M B E R
+H T C P O A P H                           P S H O T Q G
+Y E T F N                                   U V K I N D
+  R F K L         Z P E A C E Y R I N M     L A J A
+  E M E J       J F E E L I N G P E A B R O T H E R
+    G D W B A P P E A R C O S D H U P Z M K X F X
+        R O A D R L Y S E Q P W L Q C A R R Y P
 ```
