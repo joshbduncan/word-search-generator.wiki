@@ -26,6 +26,59 @@ Find these words: CAT, DOG, PIG
 Answer Key: CAT SE @ (9, 9), DOG S @ (1, 8), PIG E @ (8, 11)
 ```
 
+Generate a puzzle.
+
+```
+$ word-search works, from, the, cli, too
+```
+
+Generate a puzzle **20 characters wide** with **difficulty level 1**.
+
+```
+$ word-search works, from, the, cli, too -l 1 -s 20
+```
+
+Generate a puzzle with **10 random dictionary words**.
+
+```
+$ word-search -r 10
+```
+
+Generate a puzzle and **save as a csv**.
+
+```
+$ word-search works, from, the, cli, too -f CSV -o puzzle.csv
+```
+
+Generate a puzzle and **save as a pdf** with the solution puzzle included.
+
+```
+$ word-search works, from, the, cli, too -c -f PDF -o ~/Desktop/puzzle.pdf
+```
+
+Expert Mode
+
+Really want to challenge yourself? Try this in the CLI. All words will be secret, just don't peek 🫣 at the key! Good luck!
+
+```bash
+$ word-search -rx 10 -l 3
+```
+
+ℹ️ You can also use words from a file...
+
+```
+$ cat words.txt | word-search
+```
+
+This really came in handy for those kid's food menus I mentioned in the introduction. I was able to take a folder full of .txt documents with themed words and generate dozens of level 1 Word Search Puzzles at exactly 15 characters in size super fast...
+
+```
+$ for f in tools/sample_word_lists/word*.txt; do word-search "$(cat $f)" -l 1 -s 15 -o $f.pdf; done
+Puzzle saved: ~/.../words-5.txt.pdf
+...
+Puzzle saved: ~/.../words-50.txt.pdf
+```
+
 ## CLI Help
 
 ```bash
@@ -80,13 +133,6 @@ options:
 Copyright 2022 Josh Duncan (joshbduncan.com)
 ```
 
-## Built-In Masks Shapes
+### CLI Puzzle Masking
 
-Word-Search-Generator has an extensive puzzle masking module. Unfortunately, it is beyond the scope of the CLI integration to implement all of the power of the masking module, but don't worry, I have included a bunch of [pre-built mask shapes](Pre-Built-Mask-Shapes) that can be applied with CLI arguments.
-
-You can see all of the available masks with the `-pm/--preview-masks` flag.
-
-```bash
-$ word-search -pm
-...
-```
+Word-Search-Generator has an extensive puzzle masking module. Unfortunately, it is beyond the scope of the CLI integration to implement all of the power of the masking module, but don't worry, I have included a bunch of [pre-built mask shapes](Pre-Built-Mask-Shapes) that can be applied with CLI arguments. You can see all of the available masks with the `-pm/--preview-masks` flag.
