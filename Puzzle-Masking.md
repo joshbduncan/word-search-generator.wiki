@@ -6,7 +6,7 @@ Puzzle masks allow you to "mask" areas of a WordSearch puzzle, making those area
 * [Image](#image)
 * [Polygon](#polygon)
 * [Rectangle](#rectangle)
-* Regular Polygon
+* [Regular Polygon](#regular-polygon)
 
 The base mask class only has a few key properties, `Mask.method` and `Mask.static`.
 
@@ -302,7 +302,7 @@ An Image mask is a subclass of a [Bitmap mask](#bitmap) and is used for generati
 
 ```pycon
 >>> from word_search_generator import WordSearch
->>> from word_search_generator.mask.bitmap import Image
+>>> from word_search_generator.mask import Image
 >>> p = WordSearch(size=30)
 >>> p.random_words(25)
 >>> p.apply_mask(Image("/path/to/image/mask.jpg"))
@@ -375,6 +375,8 @@ Answer Key: AREA S @ (5, 3), NEED S @ (2, 1), PAPER S @ (3, 3), SING S @ (4, 3),
 Rectangle masks are generated at a given width and height. Rectangle masks are drawn from their top-left. You can change the position of the rectangle by specifying an origin point during initialization.
 
 ```pycon
+>>> from word_search_generator import WordSearch
+>>> from word_search_generator.mask import Rectangle
 >>> p = WordSearch(size=21)
 >>> p.random_words(15)
 >>> p.apply_mask(Rectangle(5, 21))
@@ -408,4 +410,40 @@ Find these words: ASK, AUTHOR, BACK, CELL, CHANGE, FOR, INDIVIDUAL, LATER, OWN, 
 * Words can go E, SE, NE, and, S.
 
 Answer Key: ASK S @ (5, 5), AUTHOR S @ (3, 8), BACK E @ (2, 20), CELL S @ (4, 5), CHANGE S @ (1, 3), FOR SE @ (2, 13), INDIVIDUAL S @ (1, 9), LATER S @ (2, 15), OWN S @ (4, 11), REDUCE S @ (3, 1), RESOURCE S @ (5, 9), SCIENCE S @ (2, 1)
+```
+
+## Regular Polygon
+
+[Regular Polygon](https://en.wikipedia.org/wiki/Regular_polygon) masks are a subclass of the [Polygon](#polygon) mask and are calculated by providing a number of vertices. You can also specify the radius, center point (from which the vertices are calculated), and rotation angle.
+
+```pycon
+>>> from word_search_generator.mask import RegularPolygon
+>>> p = WordSearch(size=21)
+>>> p.random_words(15)
+>>> p.apply_mask(RegularPolygon(3))
+>>> p.show()
+-------------------------------------
+             WORD SEARCH
+-------------------------------------
+                  N
+                J H Q
+                P O B
+              Z A T H P
+              S U E R D
+            U O E L E K H
+          W X N S T T N I B
+          O I J A N S T K G
+        F G W V E X N O Y E O
+        A O I M G O S G M B J
+      M N R E T R D U E O E L G
+    I S P V J F X O C W E X O R F
+    X L O M Q I C A P X E M Z N D
+  B A M P E R F O R M Q U A O X E V
+  P E R I O D L G V O I C E R K D T
+V X Q O G P S I M P L Y U V B W I F E
+
+Find these words: FRONT, HOTEL, IMAGINE, MOVEMENT, NOW, PERFORM, PERIOD, PRIVATE, SEEM, SIMPLY, SOMEONE, VOICE, WEAR, WIFE
+* Words can go E, SE, NE, and, S.
+
+Answer Key: FRONT NE @ (8, 12), HOTEL S @ (10, 2), IMAGINE NE @ (3, 12), MOVEMENT NE @ (4, 14), NOW NE @ (5, 11), PERFORM E @ (5, 14), PERIOD E @ (2, 15), PRIVATE NE @ (5, 12), SEEM SE @ (11, 10), SIMPLY E @ (7, 16), SOMEONE SE @ (11, 8), VOICE E @ (10, 15), WEAR SE @ (12, 12), WIFE E @ (16, 16)
 ```
