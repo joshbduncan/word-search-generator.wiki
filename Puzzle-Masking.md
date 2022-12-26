@@ -4,8 +4,8 @@ Puzzle masks allow you to "mask" areas of a WordSearch puzzle, making those area
 * [Compound](#compound)
 * [Ellipse](#ellipse)
 * [Image](#image)
-* Polygon
-* Rectangle
+* [Polygon](#polygon)
+* [Rectangle](#rectangle)
 * Regular Polygon
 
 The base mask class only has a few key properties, `Mask.method` and `Mask.static`.
@@ -257,7 +257,7 @@ class Donut(CompoundMask):
 
 The donut is created from two [ellipses](#ellipse), a larger outer and a smaller inner using the subtractive method (3).
 
-ℹ️ You can see even more complex Compound Masks in the source code for the built-in shapes.
+ℹ️ You can see even more complex Compound masks in the source code for the built-in shapes.
 
 ## Ellipse
 
@@ -294,7 +294,7 @@ Answer Key: ARTICLE SE @ (7, 2), BANK E @ (12, 11), BEAUTIFUL E @ (11, 3), CELL 
 
 ## Image
 
-An Image Mask is a subclass of a [Bitmap Mask](#bitmap) and is used for generating masks from raster images.
+An Image mask is a subclass of a [Bitmap mask](#bitmap) and is used for generating masks from raster images.
 
 ℹ️ Ideally, the raster image should be a single color (dark) on a solid or transparent background (think black pixels on white background). Multi-color images will work, but know that all colors will be converted to grayscale first.
 
@@ -338,4 +338,74 @@ Y E T F N                                   U V K I N D
   E M E J       J F E E L I N G P E A B R O T H E R
     G D W B A P P E A R C O S D H U P Z M K X F X
         R O A D R L Y S E Q P W L Q C A R R Y P
+```
+
+## Polygon
+
+Polygon masks accept a list of points (>= 3) as (x, y) tuples. During mask generation those points will be connected (in order) using the [Bresenham's line algorithm](https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm), then the shape will be filled using the `Polygon.fill_shape()` method.
+
+```pycon
+>>> from word_search_generator import WordSearch
+>>> from word_search_generator.mask import Polygon
+>>> p = WordSearch(size=11)
+>>> p.random_words(15)
+>>> p.apply_mask(Polygon([(1, 1), (7, 4), (2, 9)]))
+>>> p.show()
+-------------
+ WORD SEARCH
+-------------
+S N
+D E J K
+V E P S A I
+T D A I R Z J
+  V P N E V
+  O E G A
+  I R J
+  C Z
+  E
+
+Find these words: AREA, NEED, PAPER, SING, VOICE
+* Words can go E, SE, NE, and, S.
+
+Answer Key: AREA S @ (5, 3), NEED S @ (2, 1), PAPER S @ (3, 3), SING S @ (4, 3), VOICE S @ (2, 5)
+```
+
+## Rectangle
+
+Rectangle masks are generated at a given width and height. Rectangle masks are drawn from their top-left. You can change the position of the rectangle by specifying an origin point during initialization.
+
+```pycon
+>>> p = WordSearch(size=21)
+>>> p.random_words(15)
+>>> p.apply_mask(Rectangle(5, 21))
+>>> p.show()
+-----------
+WORD SEARCH
+-----------
+ D S R C B
+ O C E H Z
+ C I D J B
+ H E U M D
+ A N C C A
+ N C E E S
+ G E Q L K
+ E R A L Y
+ I M U W R
+ N C T D E
+ D K H O S
+ I U O W O
+ V F R N U
+ I T O I R
+ D L H R C
+ U A B F E
+ A T N Y T
+ L E F E W
+ F R S L U
+ L B A C K
+ O K M N L
+
+Find these words: ASK, AUTHOR, BACK, CELL, CHANGE, FOR, INDIVIDUAL, LATER, OWN, REDUCE, RESOURCE, SCIENCE
+* Words can go E, SE, NE, and, S.
+
+Answer Key: ASK S @ (5, 5), AUTHOR S @ (3, 8), BACK E @ (2, 20), CELL S @ (4, 5), CHANGE S @ (1, 3), FOR SE @ (2, 13), INDIVIDUAL S @ (1, 9), LATER S @ (2, 15), OWN S @ (4, 11), REDUCE S @ (3, 1), RESOURCE S @ (5, 9), SCIENCE S @ (2, 1)
 ```
