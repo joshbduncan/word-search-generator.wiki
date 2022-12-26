@@ -138,6 +138,4 @@ Answer Key: CAT SW @ (4, 1), DOG SW @ (12, 2), DONKEY SW @ (9, 4), GOAT SW @ (13
 >>> "~/Desktop/puzzle.pdf"
 ```
 
-📁 [View Sample PDF Puzzle](/files/puzzle.pdf)
-
 Happy WordSearching ✌️
