@@ -1,5 +1,34 @@
 There is also a library of pre-built mask shapes for you to use.
 
+```pycon
+>>> from word_search_generator import WordSearch
+>>> from word_search_generator.mask.shapes import Heart
+>>> puzzle = WordSearch("stars moon space planets sun earth")
+>>> puzzle.apply_mask(Heart())
+>>> puzzle.show()
+-------------------------
+       WORD SEARCH
+-------------------------
+    U F A       X C D
+  I P I X N   F P Z X F
+G R C R Z P R S L V U A E
+T E L B S U N D A E W I N
+N U A S T A R S N L T O D
+  G Y R C U F M E Z O H
+  U N L T P E B T M G
+    O I R H L O S H F
+      M S P A C E Q
+        O E U Y W
+        Y A B O
+          V E A
+            Y
+
+Find these words: EARTH, MOON, PLANETS, SPACE, STARS, SUN
+* Words can go E, SE, NE, and, S.
+
+Answer Key: EARTH SE @ (2, 4), MOON NE @ (10, 7), PLANETS S @ (9, 2), SPACE E @ (5, 9), STARS E @ (4, 5), SUN E @ (5, 4)
+```
+
 ## Circle
 
 ```text
@@ -197,7 +226,6 @@ There is also a library of pre-built mask shapes for you to use.
         * * * * * *   * * * * * *  
         * * * *           * * * *  
         * *                   * *  
-
 ```
 
 ## Star6
