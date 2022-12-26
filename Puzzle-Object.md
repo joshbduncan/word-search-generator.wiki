@@ -121,7 +121,7 @@ puzzle.level = 2
 
 ### Size
 
-By default, the puzzle size (in characters) is determined by the number of words provided and the difficulty level. Need a puzzle an exact size, override the default by setting `puzzle.size`. All puzzles are square so size will be the width and height.
+By default, the puzzle size (in characters) is determined by the number of words provided and the difficulty level. Need a puzzle an exact size, override the default by setting `puzzle.size`. All puzzles are square so size will be the width and height. If you would like your puzzle to be a rectangle or a custom shape look at [puzzle masking](Puzzle-Masking).
 
 ```pycon
 >>> puzzle.size = 55
