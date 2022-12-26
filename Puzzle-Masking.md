@@ -41,9 +41,9 @@ As you can see in the output above, a mask (no matter the type) is made up of `A
 **(1) Standard:** All `INACTIVE` (#) spaces from the mask will deactivate corresponding spaces on the current puzzle, intersecting with any previously applied masks.
 
 ```pycon
->>> p = WordSearch("dog cat pig", size=15)
->>> p.apply_mask(Ellipse(15, 7))
->>> p.show_mask()
+>>> puzzle = WordSearch("dog cat pig", size=15)
+>>> puzzle.apply_mask(Ellipse(15, 7))
+>>> puzzle.show_mask()
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
@@ -59,8 +59,8 @@ As you can see in the output above, a mask (no matter the type) is made up of `A
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
->>> p.apply_mask(Ellipse(7, 15, method=1))
->>> p.show_mask()
+>>> puzzle.apply_mask(Ellipse(7, 15, method=1))
+>>> puzzle.show_mask()
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
@@ -83,9 +83,9 @@ Using the default standard method (`method=1`) on the second vertical oval mask,
 **(2) Additive:** All `ACTIVE` (\*) spaces from the mask will activate corresponding spaces on the current puzzle, no matter the current puzzle state.
 
 ```pycon
->>> p = WordSearch("dog cat pig", size=15)
->>> p.apply_mask(Ellipse(15, 7))
->>> p.show_mask()
+>>> puzzle = WordSearch("dog cat pig", size=15)
+>>> puzzle.apply_mask(Ellipse(15, 7))
+>>> puzzle.show_mask()
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
@@ -101,8 +101,8 @@ Using the default standard method (`method=1`) on the second vertical oval mask,
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
->>> p.apply_mask(Ellipse(7, 15, method=2))
->>> p.show_mask()
+>>> puzzle.apply_mask(Ellipse(7, 15, method=2))
+>>> puzzle.show_mask()
 # # # # # # * * * # # # # # #
 # # # # # * * * * * # # # # #
 # # # # # * * * * * # # # # #
@@ -125,9 +125,9 @@ Using the additive method (`method=2`) on the second vertical oval mask, you can
 **(3) Subtractive:** All `ACTIVE` (\*) spaces from the mask will deactivate corresponding spaces on the current puzzle, no matter the current puzzle state.
 
 ```pycon
->>> p = WordSearch("dog cat pig", size=15)
->>> p.apply_mask(Ellipse(15, 7))
->>> p.show_mask()
+>>> puzzle = WordSearch("dog cat pig", size=15)
+>>> puzzle.apply_mask(Ellipse(15, 7))
+>>> puzzle.show_mask()
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
@@ -143,8 +143,8 @@ Using the additive method (`method=2`) on the second vertical oval mask, you can
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
->>> p.apply_mask(Ellipse(7, 15, method=3))
->>> p.show_mask()
+>>> puzzle.apply_mask(Ellipse(7, 15, method=3))
+>>> puzzle.show_mask()
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
 # # # # # # # # # # # # # # #
@@ -177,11 +177,11 @@ If you would like to remove all static masks from a puzzle, you can use the `rem
 Masks can be applied individually to a `WordSearch` puzzle object using `apply_mask()` like above, or you can apply multiple masks all at once use the `apply_masks()` method.
 
 ```pycon
->>> p = WordSearch("dog cat pig", size=15)
+>>> puzzle = WordSearch("dog cat pig", size=15)
 >>> mask1 = (Ellipse(15, 7))
 >>> mask2 = (Ellipse(7, 15, method=2))
->>> p.apply_masks([mask1, mask2])
->>> p.show_mask()
+>>> puzzle.apply_masks([mask1, mask2])
+>>> puzzle.show_mask()
 ```
 
 ## Bitmap
@@ -191,9 +191,9 @@ Bitmap masks act just like their name implies. Each puzzle square can be masked 
 ```pycon
 >>> from word_search_generator import WordSearch
 >>> from word_search_generator.mask import Bitmap
->>> p = WordSearch("dog cat pig", size=5)
->>> p.apply_mask(Bitmap(points=[(0, 0), (0, 4), (4, 0), (4, 4)], method=3))
->>> p.show()
+>>> puzzle = WordSearch("dog cat pig", size=5)
+>>> puzzle.apply_mask(Bitmap(points=[(0, 0), (0, 4), (4, 0), (4, 4)], method=3))
+>>> puzzle.show()
 -----------
 WORD SEARCH
 -----------
