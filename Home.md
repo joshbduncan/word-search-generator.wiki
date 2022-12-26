@@ -140,47 +140,4 @@ Answer Key: CAT SW @ (4, 1), DOG SW @ (12, 2), DONKEY SW @ (9, 4), GOAT SW @ (13
 
 📁 [View Sample PDF Puzzle](/files/puzzle.pdf)
 
-## 🖥 CLI Integration
-
-You can play WordSearch in your CLI too! WordSearch Generator installs the console entry-point `word-search` so you can interact with the package right in your console.
-
-```bash
-$ word-search -r 10 -s 15 -l 3
------------------------------
-         WORD SEARCH
------------------------------
-J W X O X N A Q C A Q Z D R G
-F B D M Y S E L F Z F N A K F
-G K N E Q H D O P X Y T I G Z
-V F C F T Y F Z S U E N D Y J
-W A X P C K L B T B D I X T C
-Y R C J Y P G R M L R V C O E
-D K H Z C V Y I Z Q H B I P X
-W U J D O S H N M T S O A U Q
-L K C E M L V G S L F H F R Z
-A F L Y A J K N F Z A Z T P D
-E K P E Z P R M B P W C E O M
-D N J G Y E F T H E S E R S J
-B X Z P D B A B Y T C W J E F
-E G L O F X E X P U P O V N A
-M I M J Y S F N C H C F R P K
-
-Find these words: AFTER, BABY, BRING, DEAL, KIND, MODERN, MYSELF, PURPOSE, RATE, THESE
-* Words can go N, S, SW, W, E, NW, NE, and, SE.
-
-Answer Key: AFTER S @ (13, 8), BABY E @ (6, 13), BRING S @ (8, 5), DEAL N @ (1, 12), KIND SW @ (14, 2), MODERN NE @ (3, 15), MYSELF E @ (4, 2), PURPOSE S @ (14, 7), RATE SW @ (14, 1), THESE E @ (8, 12)
-```
-
 Happy WordSearching ✌️
-
-## Resources
-
-- [PyPi](https://pypi.python.org/pypi/word-search-generator)
-- [PyFPDF/fpdf2: Simple PDF generation for Python](https://github.com/PyFPDF/fpdf2)
-- [Word search - Wikipedia](https://en.wikipedia.org/wiki/Word_search)
-
-
-# Contributors
-
-- Josh Duncan [@joshbduncan](https://github.com/joshbduncan)
-- Chris J.M. [@duck57](https://github.com/duck57)
