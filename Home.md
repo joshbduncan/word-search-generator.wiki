@@ -127,6 +127,35 @@ Answer Key: CAT SW @ (4, 1), DOG SW @ (12, 2), DONKEY SW @ (9, 4), GOAT SW @ (13
 
 😓 Too hard? Go the easy route with `puzzle.level = 1` or `puzzle.directions = "E"`.
 
+🎭 How about adding a mask ([docs](https://github.com/joshbduncan/word-search-generator/wiki/Puzzle-Masking))? ...Fancy!
+
+```pycon
+>>> from word_search_generator.mask.shapes import Heart
+>>> puzzle.apply_mask(Heart())
+>>> puzzle.show()
+-------------------------
+       WORD SEARCH
+-------------------------
+    C L C       C Y E
+  Q S T N S   T E L D K
+Z L O Z T P A K T H N M W
+C C L Q C O N R S P Z V U
+M I X V G O U R H S Z C H
+  M H K D T T L E C U Q
+  H C T H O R S E B M
+    Z I S W R B P E G
+      Y P I G B X Q
+        C A T N G
+        A R W O
+          K D Q
+            A
+
+Find these words: CAT, DOG, DONKEY, GOAT, HORSE, PIG, SHEEP, TURTLE
+* Words can go S, NE, E, and, SE.
+
+Answer Key: CAT E @ (5, 10), DOG NE @ (7, 12), DONKEY NE @ (5, 6), GOAT NE @ (5, 5), HORSE E @ (5, 7), PIG E @ (5, 9), SHEEP S @ (9, 4), TURTLE NE @ (6, 6)
+```
+
 💾 Save your AWESOME puzzle as a PDF.
 
 ```pycon
