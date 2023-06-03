@@ -135,7 +135,7 @@ ValueError: Puzzle size must be >= 5 and <= 50
 
 ### Secret Words
 
-Word-Search-Generator accepts "secret" bonus that can up the difficulty of your puzzle. Secret words are not included in the word list and can have their own level or directions.
+Word-Search-Generator accepts "secret" bonus words that can up the difficulty of your puzzle. Secret words are not included in the word list and can have their own level or directions.
 
 ```pycon
 >>> puzzle = WordSearch("dog, cat, pig", level=1, secret_words="secret, boo")
