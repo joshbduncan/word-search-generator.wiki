@@ -194,7 +194,7 @@ Answer Key: *BOO N @ (1, 6), CAT S @ (6, 1), DOG E @ (8, 6), PIG E @ (7, 8), *SE
 
 ## Saving Puzzles
 
-Word-Search-Generator can save puzzles as PDF and CSV files. The file format for which each puzzle is saved is derived from the file extension in the provided path name. Defaults to PDF is no file extension if provided.
+Word-Search-Generator can save puzzles as PDF, CSV, and JSON files. The `.save()` method defaults to a PDF is a `format` isn't specified.
 
 💾 Save as a PDF.
 
@@ -206,8 +206,15 @@ puzzle.save(path="~/Desktop/puzzle.pdf")
 💾 Save as a CSV.
 
 ```python
-puzzle.save(path="puzzle.csv")
+puzzle.save(path="puzzle.csv", format="csv")
 "./puzzle.csv"
+```
+
+💾 Save as a JSON.
+
+```python
+puzzle.save(path="puzzle.json", format="json")
+"./puzzle.json"
 ```
 
 ℹ️ Using the Word-Search-Generator CLI Integration and [redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html) in your terminal you can also save the puzzle to a text file.
