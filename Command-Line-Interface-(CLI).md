@@ -1,6 +1,6 @@
 Word-Search-Generator works in your terminal too! 🙌
 
-```bash
+```
 $ word-search dog cat pig
 ---------------------------
         WORD SEARCH
@@ -60,20 +60,20 @@ Expert Mode
 
 Really want to challenge yourself? Try this in the CLI. All words will be secret, just don't peek 🫣 at the key! Good luck!
 
-```bash
+```
 $ word-search -rx 10 -l 3
 ```
 
 ℹ️ You can also use words from a file...
 
 ```
-$ cat words.txt | word-search
+$ word-search -i words.txt
 ```
 
 This really came in handy for those kid's food menus I mentioned in the introduction. I was able to take a folder full of .txt documents with themed words and generate dozens of level 1 Word Search Puzzles at exactly 15 characters in size super fast...
 
 ```
-$ for f in tools/sample_word_lists/word*.txt; do word-search "$(cat $f)" -l 1 -s 15 -o $f.pdf; done
+$ for f in tools/sample_word_lists/word*.txt; do word-search -i "$f" -l 1 -s 15 -o $f.pdf; done
 Puzzle saved: ~/.../words-5.txt.pdf
 ...
 Puzzle saved: ~/.../words-50.txt.pdf
@@ -81,25 +81,28 @@ Puzzle saved: ~/.../words-50.txt.pdf
 
 ## CLI Help
 
-```bash
+```
 $ word-search -h
-usage: word-search [-h] [-c] [-d DIFFICULTY] [-f EXPORT_FORMAT]
-                   [-im IMAGE_MASK | -m MASK_SHAPE] [-o OUTPUT] [-pm]
-                   [-r RANDOM] [-rx RANDOM_SECRET_WORDS] [-s SIZE]
-                   [-x SECRET_WORDS] [-xd SECRET_DIFFICULTY] [--version]
+usage: word-search [-h] [-i INPUT] [-c] [-d DIFFICULTY] [-f EXPORT_FORMAT]
+                   [-im IMAGE_MASK | -m MASK_SHAPE] [--no-validators]
+                   [-o OUTPUT | -p | -pm] [-r RANDOM]
+                   [-rx RANDOM_SECRET_WORDS] [-s SIZE] [-x SECRET_WORDS]
+                   [-xd SECRET_DIFFICULTY] [--version]
                    [words ...]
 
 Generate Word Search Puzzles! 
 
-Valid Levels: 1, 2, 3, 4, 8, 7
+Valid Levels: -1, 1, 2, 3, 4, 5, 7, 8
 Valid Directions: N, NE, E, SE, S, SW, W, NW
 * Directions are to be provided as a comma-separated list.
 
 positional arguments:
-  words                 Words to include in the puzzle (default: stdin).
+  words                 Words to include in the puzzle.
 
 options:
   -h, --help            show this help message and exit
+  -i INPUT, --input INPUT
+                        Text file to load puzzle words from.
   -c, --cheat           Show the puzzle solution or include it within the `-o,
                         --output` file.
   -d DIFFICULTY, --difficulty DIFFICULTY, -l DIFFICULTY, --level DIFFICULTY
@@ -111,11 +114,15 @@ options:
                         Mask the puzzle to a provided image (accepts: BMP,
                         JPEG, PNG).
   -m MASK_SHAPE, --mask MASK_SHAPE
-                        Mask the puzzle to a shape (choices: Circle, Diamond,
-                        Donut, Heart, Hexagon, Octagon, Pentagon, Star5,
-                        Star6, Star8, Tree, Triangle).
+                        Mask the puzzle to a shape (choices: Circle, Club,
+                        Diamond, Donut, Fish, Flower, Heart, Hexagon, Octagon,
+                        Pentagon, Spade, Star5, Star6, Star8, Tree, Triangle).
+  --no-validators       Disable default word validators.
   -o OUTPUT, --output OUTPUT
                         Output path for the saved puzzle.
+  -p, --play            Play a TUI version of a WordSearch. Requires optional
+                        dependencies. Install using `pip install word-search-
+                        generator[play]`.
   -pm, --preview-masks  Preview all built-in mask shapes.
   -r RANDOM, --random RANDOM
                         Generate {n} random words to include in the puzzle.
@@ -130,7 +137,7 @@ options:
                         secret puzzle words can go. See valid arguments above.
   --version             show program's version number and exit
 
-Copyright 2022 Josh Duncan (joshbduncan.com)
+Copyright 2023 Josh Duncan (joshbduncan.com)
 ```
 
 ### CLI Puzzle Masking
