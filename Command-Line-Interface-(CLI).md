@@ -97,7 +97,7 @@ Valid Directions: N, NE, E, SE, S, SW, W, NW
 * Directions are to be provided as a comma-separated list.
 
 positional arguments:
-  words                 Words to include in the puzzle.
+  words                 Words to include in the puzzle (default: stdin).
 
 options:
   -h, --help            show this help message and exit
