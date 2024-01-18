@@ -220,5 +220,5 @@ puzzle.save(path="puzzle.json", format="json")
 ℹ️ Using the Word-Search-Generator CLI Integration and [redirections](https://www.gnu.org/software/bash/manual/html_node/Redirections.html) in your terminal you can also save the puzzle to a text file.
 
 ```bash
-$ word-search dog, cat, pig, horse -k > puzzle.txt
+$ word-search dog, cat, pig, horse > puzzle.txt
 ```
