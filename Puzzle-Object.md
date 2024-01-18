@@ -111,7 +111,7 @@ Answer Key: CAT NW @ (9, 10), DOG SW @ (11, 3), DONKEY SW @ (12, 4), GOAT NW @ (
 
 ### Level
 
-Word-Search-Generator offers preset difficulty levels. Some levels only allow for words to be placed left-to-right and others allow for right-to-left. You can find all of the preset numeric levels listed in [config.py](/src/word_search_generator/config.py).
+Word-Search-Generator offers preset difficulty levels. Some levels only allow for words to be placed left-to-right and others allow for right-to-left. You can find all of the preset numeric levels listed in [`config.py`](https://github.com/joshbduncan/word-search-generator/blob/main/src/word_search_generator/config.py).
 
 ```python
 puzzle.level = 2
