@@ -73,7 +73,7 @@ Find these words: CAT, DOG, DONKEY, GOAT, HORSE, PIG, SHEEP, TURTLE
 Answer Key: CAT W @ (10, 6), DOG E @ (2, 11), DONKEY W @ (9, 5), GOAT SE @ (3, 7), HORSE E @ (5, 8), PIG SE @ (4, 2), SHEEP W @ (11, 7), TURTLE W @ (11, 12)
 ```
 
-ℹ️ You'll find preset numeric levels listed in `config.py`, each with specific cardinal directions that words can travel.
+ℹ️ You'll find preset numeric levels listed in [`config.py`](https://github.com/joshbduncan/word-search-generator/blob/main/src/word_search_generator/config.py), each with specific cardinal directions that words can travel.
 
 You can also specify custom cardinal directions for your puzzle (e.g. N, NE, E, SE, S, SW, W, NW).
 
