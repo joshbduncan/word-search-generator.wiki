@@ -84,10 +84,10 @@ Puzzle saved: ~/.../words-50.txt.pdf
 ```
 $ word-search -h
 usage: word-search [-h] [-i INPUT] [-c] [-d DIFFICULTY] [-f EXPORT_FORMAT]
-                   [-im IMAGE_MASK | -m MASK_SHAPE] [--no-validators]
-                   [-o OUTPUT | -p | -pm] [-r RANDOM]
-                   [-rx RANDOM_SECRET_WORDS] [-s SIZE] [-x SECRET_WORDS]
-                   [-xd SECRET_DIFFICULTY] [--version]
+                   [-lc] [-im IMAGE_MASK | -m MASK_SHAPE] [--no-validators]
+                   [-o OUTPUT] [-pm] [-r RANDOM] [-rx RANDOM_SECRET_WORDS]
+                   [-s SIZE] [-x SECRET_WORDS] [-xd SECRET_DIFFICULTY]
+                   [--version]
                    [words ...]
 
 Generate Word Search Puzzles! 
@@ -110,6 +110,8 @@ options:
                         puzzle words can go. See valid arguments above.
   -f EXPORT_FORMAT, --format EXPORT_FORMAT
                         Puzzle output format (choices: "CSV", "JSON", "PDF").
+  -lc, --lowercase      Output puzzle letters in lower (as opposed to the
+                        UPPERCASE default).
   -im IMAGE_MASK, --image-mask IMAGE_MASK
                         Mask the puzzle to a provided image (accepts: BMP,
                         JPEG, PNG).
@@ -120,9 +122,6 @@ options:
   --no-validators       Disable default word validators.
   -o OUTPUT, --output OUTPUT
                         Output path for the saved puzzle.
-  -p, --play            Play a TUI version of a WordSearch. Requires optional
-                        dependencies. Install using `pip install word-search-
-                        generator[play]`.
   -pm, --preview-masks  Preview all built-in mask shapes.
   -r RANDOM, --random RANDOM
                         Generate {n} random words to include in the puzzle.
@@ -137,7 +136,7 @@ options:
                         secret puzzle words can go. See valid arguments above.
   --version             show program's version number and exit
 
-Copyright 2023 Josh Duncan (joshbduncan.com)
+Copyright 2024 Josh Duncan (joshbduncan.com)
 ```
 
 ### CLI Puzzle Masking
