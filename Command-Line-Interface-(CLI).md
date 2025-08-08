@@ -84,9 +84,10 @@ Puzzle saved: ~/.../words-50.txt.pdf
 ```
 $ word-search -h
 usage: word-search [-h] [-i INPUT] [-c] [-d DIFFICULTY] [-f EXPORT_FORMAT]
-                   [-lc] [-im IMAGE_MASK | -m MASK_SHAPE] [--no-validators]
-                   [-o OUTPUT] [-pm] [-r RANDOM] [-rx RANDOM_SECRET_WORDS]
-                   [-s SIZE] [-x SECRET_WORDS] [-xd SECRET_DIFFICULTY]
+                   [-hk] [-lc] [-im IMAGE_MASK | -m MASK_SHAPE]
+                   [--no-validators] [-o OUTPUT] [-pm] [-r RANDOM] [-rall]
+                   [-rx RANDOM_SECRET_WORDS] [-s SIZE] [-x SECRET_WORDS]
+                   [-xd SECRET_DIFFICULTY] [--sort-words | --no-sort-words]
                    [--version]
                    [words ...]
 
@@ -110,6 +111,7 @@ options:
                         puzzle words can go. See valid arguments above.
   -f EXPORT_FORMAT, --format EXPORT_FORMAT
                         Puzzle output format (choices: "CSV", "JSON", "PDF").
+  -hk, --hide-key       Hide the answer key from output.
   -lc, --lowercase      Output puzzle letters in lower (as opposed to the
                         UPPERCASE default).
   -im IMAGE_MASK, --image-mask IMAGE_MASK
@@ -125,18 +127,26 @@ options:
   -pm, --preview-masks  Preview all built-in mask shapes.
   -r RANDOM, --random RANDOM
                         Generate {n} random words to include in the puzzle.
+  -rall, --require-all-words
+                        Require all words to be placed by the generator. If
+                        all words can't be placed, and exception will be
+                        raised.
   -rx RANDOM_SECRET_WORDS, --random-secret-words RANDOM_SECRET_WORDS
                         Generate {n} random secret words to include in the
                         puzzle.
-  -s SIZE, --size SIZE  5 <= puzzle size <= 50
+  -s SIZE, --size SIZE  5 <= puzzle size <= 5
   -x SECRET_WORDS, --secret-words SECRET_WORDS
                         Secret bonus words not included in the word list.
   -xd SECRET_DIFFICULTY, --secret-difficulty SECRET_DIFFICULTY
                         Difficulty level (numeric) or cardinal directions
                         secret puzzle words can go. See valid arguments above.
+  --sort-words          Sort word list and answer key alphabetically in output
+                        (default: true).
+  --no-sort-words       Maintain original word order for word list and answer
+                        key in output.
   --version             show program's version number and exit
 
-Copyright 2024 Josh Duncan (joshbduncan.com)
+Copyright 2025 Josh Duncan (joshbduncan.com)
 ```
 
 ### CLI Puzzle Masking
