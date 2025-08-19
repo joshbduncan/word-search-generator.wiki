@@ -5,7 +5,7 @@ Puzzle masks allow you to "mask" areas of a WordSearch puzzle, making those area
 * [Bitmap](#bitmap)
 * [Compound](#compound)
 * [Ellipse](#ellipse)
-* [ImageMask](#imagemask)
+* [ImageMask](#image-mask)
 * [Polygon](#polygon)
 * [Rectangle](#rectangle)
 * [Regular Polygon](#regular-polygon)
