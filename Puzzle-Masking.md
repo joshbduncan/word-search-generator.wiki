@@ -5,7 +5,7 @@ Puzzle masks allow you to "mask" areas of a WordSearch puzzle, making those area
 * [Bitmap](#bitmap)
 * [Compound](#compound)
 * [Ellipse](#ellipse)
-* [Image](#image)
+* [ImageMask](#imagemask)
 * [Polygon](#polygon)
 * [Rectangle](#rectangle)
 * [Regular Polygon](#regular-polygon)
@@ -296,9 +296,9 @@ Find these words: ARTICLE, BANK, BEAUTIFUL, CELL, CITIZEN, DESPITE, DOCTOR, FEEL
 Answer Key: ARTICLE SE @ (7, 2), BANK E @ (12, 11), BEAUTIFUL E @ (11, 3), CELL E @ (15, 8), CITIZEN E @ (10, 2), DESPITE E @ (13, 6), DOCTOR E @ (12, 9), FEELING NE @ (1, 7), HELP NE @ (4, 7), HER SE @ (9, 2), HIGH NE @ (5, 5), HUMAN NE @ (8, 10), LOT NE @ (6, 10), MOMENT E @ (8, 1), NATURE E @ (11, 5), POSITIVE E @ (10, 10), RESEARCH E @ (13, 4), SECTION NE @ (3, 9), TEACH NE @ (4, 10), WRITER E @ (13, 7), YEAH NE @ (4, 9)
 ```
 
-### Image
+### Image Mask
 
-An Image mask is a subclass of a [Bitmap mask](#bitmap) and is used for generating masks from raster images.
+An ImageMask is a subclass of a [Bitmap mask](#bitmap) and is used for generating masks from raster images.
 
 ℹ️ Ideally, the raster image should be a single color (dark) on a solid or transparent background (think black pixels on white background). Multi-color images will work, but know that all colors will be converted to grayscale first.
 
@@ -306,10 +306,10 @@ An Image mask is a subclass of a [Bitmap mask](#bitmap) and is used for generati
 
 ```pycon
 >>> from word_search_generator import WordSearch
->>> from word_search_generator.mask import Image
+>>> from word_search_generator.mask import ImageMask
 >>> p = WordSearch(size=30)
 >>> p.random_words(25)
->>> p.apply_mask(Image("/path/to/image/mask.jpg"))
+>>> p.apply_mask(ImageMask("/path/to/image/mask.jpg"))
 >>> p.show()
 -----------------------------------------------------------
                         WORD SEARCH
