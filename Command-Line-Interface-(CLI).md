@@ -82,13 +82,14 @@ Puzzle saved: ~/.../words-50.txt.pdf
 ## CLI Help
 
 ```
-$ word-search -h
-usage: word-search [-h] [-i INPUT] [-c] [-d DIFFICULTY] [-f EXPORT_FORMAT]
-                   [-hk] [-lc] [-im IMAGE_MASK | -m MASK_SHAPE]
-                   [--no-validators] [-o OUTPUT] [-pm] [-r RANDOM] [-rall]
-                   [-rx RANDOM_SECRET_WORDS] [-s SIZE] [-x SECRET_WORDS]
-                   [-xd SECRET_DIFFICULTY] [--sort-words | --no-sort-words]
-                   [--version]
+$ word-search --help
+usage: word-search [-h] [-i INPUT] [-c] [-d DIFFICULTY] [--examples]
+                   [-f EXPORT_FORMAT] [-hk] [-lc]
+                   [-im IMAGE_MASK | -m MASK_SHAPE] [--no-validators]
+                   [-o OUTPUT] [-pm [MASK] | -pt [THEME]] [-r RANDOM] [-rall]
+                   [-rx RANDOM_SECRET_WORDS] [-s SIZE] [--theme THEME]
+                   [-x SECRET_WORDS] [-xd SECRET_DIFFICULTY]
+                   [--sort-words | --no-sort-words] [--version]
                    [words ...]
 
 Generate Word Search Puzzles! 
@@ -109,8 +110,9 @@ options:
   -d DIFFICULTY, --difficulty DIFFICULTY, -l DIFFICULTY, --level DIFFICULTY
                         Difficulty level (numeric) or cardinal directions
                         puzzle words can go. See valid arguments above.
+  --examples            Show extended usage examples and exit.
   -f EXPORT_FORMAT, --format EXPORT_FORMAT
-                        Puzzle output format (choices: "CSV", "JSON", "PDF").
+                        Puzzle output format (choices: "csv", "json", "pdf").
   -hk, --hide-key       Hide the answer key from output.
   -lc, --lowercase      Output puzzle letters in lower (as opposed to the
                         UPPERCASE default).
@@ -118,13 +120,18 @@ options:
                         Mask the puzzle to a provided image (accepts: BMP,
                         JPEG, PNG).
   -m MASK_SHAPE, --mask MASK_SHAPE
-                        Mask the puzzle to a shape (choices: Circle, Club,
-                        Diamond, Donut, Fish, Flower, Heart, Hexagon, Octagon,
-                        Pentagon, Spade, Star5, Star6, Star8, Tree, Triangle).
+                        Mask the puzzle to a shape (choices: circle, club,
+                        diamond, donut, fish, flower, heart, hexagon, octagon,
+                        pentagon, spade, star5, star6, star8, tree, triangle).
   --no-validators       Disable default word validators.
   -o OUTPUT, --output OUTPUT
                         Output path for the saved puzzle.
-  -pm, --preview-masks  Preview all built-in mask shapes.
+  -pm [MASK], --preview-masks [MASK]
+                        Preview a mask shape (give MASK), or all masks if none
+                        is provided.
+  -pt [THEME], --preview-themes [THEME]
+                        Preview a theme word list (give THEME), or all word
+                        lists if none is provided.
   -r RANDOM, --random RANDOM
                         Generate {n} random words to include in the puzzle.
   -rall, --require-all-words
@@ -134,7 +141,15 @@ options:
   -rx RANDOM_SECRET_WORDS, --random-secret-words RANDOM_SECRET_WORDS
                         Generate {n} random secret words to include in the
                         puzzle.
-  -s SIZE, --size SIZE  5 <= puzzle size <= 5
+  -s SIZE, --size SIZE  5 <= size <= 50
+  --theme THEME         Pick random words from a themed word list (choices:
+                        amphibians, animals, automotive, birds, chess,
+                        christmas, coastal, countries, desserts, dictionary,
+                        dogs, elements, fish, fruits, greek_gods, halloween,
+                        insects, kitchen, math, meats, months, pirates,
+                        sports, trees, us_holidays, us_sports_teams,
+                        us_states, vegetables, wildlife, zodiac). Requires
+                        --random.
   -x SECRET_WORDS, --secret-words SECRET_WORDS
                         Secret bonus words not included in the word list.
   -xd SECRET_DIFFICULTY, --secret-difficulty SECRET_DIFFICULTY
@@ -146,7 +161,13 @@ options:
                         key in output.
   --version             show program's version number and exit
 
-Copyright 2025 Josh Duncan (joshbduncan.com)
+examples:
+  word-search animals,tiger,shark -s 15
+  word-search --random 30 --theme animals --cheat -f PDF -o puzzle.pdf
+  word-search -i words.txt --size 20 --mask STAR
+  word-search --random 25 --theme coastal --secret-words wave,sand
+  word-search --random 30 --theme automotive --difficulty 4 --cheat
+  word-search --random 30 --theme sports --difficulty N,E,SW
 ```
 
 ### CLI Puzzle Masking
