@@ -143,13 +143,15 @@ options:
                         puzzle.
   -s SIZE, --size SIZE  5 <= size <= 50
   --theme THEME         Pick random words from a themed word list (choices:
-                        amphibians, animals, automotive, birds, chess,
+                        amphibians, animals, art, automotive, birds, chess,
                         christmas, coastal, countries, desserts, dictionary,
-                        dogs, elements, fish, fruits, greek_gods, halloween,
-                        insects, kitchen, math, meats, months, pirates,
-                        sports, trees, us_holidays, us_sports_teams,
-                        us_states, vegetables, wildlife, zodiac). Requires
-                        --random.
+                        dogs, elementary, elements, fish, fruits, geography,
+                        greek_alphabet, greek_gods, halloween, history,
+                        insects, kitchen, literature, math, meats, medicine,
+                        mlb, mls, months, music, nba, nfl, nhl, pirates,
+                        science, soccer_clubs, space, sports, technology,
+                        trees, us_cities, us_holidays, us_states, vegetables,
+                        wildlife, zodiac). Requires --random.
   -x SECRET_WORDS, --secret-words SECRET_WORDS
                         Secret bonus words not included in the word list.
   -xd SECRET_DIFFICULTY, --secret-difficulty SECRET_DIFFICULTY
