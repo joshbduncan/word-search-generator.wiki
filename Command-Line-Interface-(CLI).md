@@ -164,7 +164,7 @@ options:
 examples:
   word-search animals,tiger,shark -s 15
   word-search --random 30 --theme animals --cheat -f PDF -o puzzle.pdf
-  word-search -i words.txt --size 20 --mask STAR
+  word-search -i words.txt --size 20 --mask star5
   word-search --random 25 --theme coastal --secret-words wave,sand
   word-search --random 30 --theme automotive --difficulty 4 --cheat
   word-search --random 30 --theme sports --difficulty N,E,SW
